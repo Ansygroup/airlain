@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- Aviro — your flight desk — © 2026 Hasib (OVERSHOOT). All rights reserved. Licensed, not sold: see LICENSE.md. -->
+<html lang="en" data-theme="light">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aviro — your flight desk</title>
+  <meta name="description" content="Aviro is a calm flight-booking desk: search any route and watch the plane cross a dotted world map, filter by stops and price, pick a fare and a seat, pay from your travel wallet, and keep every trip, receipt, mile and price alert in one place — light and dark, fully animated." />
+  <meta name="theme-color" content="#405b53" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Aviro — your flight desk" />
+  <meta property="og:description" content="Search, book and track flights: results as tickets, a live route map, seat picking, a travel wallet and your year in the air." />
+  <link rel="preload" href="/aviro/fonts/urbanist/urbanist-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <script>
+    /* Before first paint: the saved theme, the saved appearance (its colours
+       were worked out when it was saved) and the sidebar width, so a reload
+       never flashes the wrong colours or the wrong sidebar. The wide sidebar
+       is the default at 1280px and up; the rail is a saved choice (and
+       automatic between 761 and 1279). Under ?record the page waits for the
+       rig and ignores every saved choice. */
+    (function (d) {
+      d.classList.add('js');
+      var rec = /[?&]record\b/.test(location.search);
+      if (rec) d.classList.add('is-record');
+      var th = location.search.match(/[?&]theme=(dark|light)\b/);
+      if (rec && th) d.dataset.theme = th[1];
+      var w = innerWidth, rail = false;
+      try {
+        if (!rec) {
+          var p = JSON.parse(localStorage.getItem('aviro:appearance') || 'null') || {};
+          var t = p.theme || 'light';
+          d.dataset.theme = t === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
+          var css = JSON.parse(localStorage.getItem('aviro:appearance:css') || 'null');
+          if (css) {
+            var vars = css[d.dataset.theme] || {};
+            for (var k in vars) d.style.setProperty(k, vars[k]);
+            d.dataset.density = css.density; d.dataset.motion = css.motion; d.dataset.surface = css.surface;
+          }
+          rail = localStorage.getItem('aviro:rail') === '1';
+        }
+      } catch (e) {}
+      if (rec && /[?&]rail\b/.test(location.search)) rail = true;
+      if (w > 760 && (rail || w < 1280)) d.classList.add('is-rail');
+      if (d.dataset.theme === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1c2925');
+    })(document.documentElement);
+  </script>
+  <script type="module" crossorigin src="/aviro/assets/index-d7iq5Ha2.js"></script>
+  <link rel="modulepreload" crossorigin href="/aviro/assets/air-DrltIRuo.js">
+  <link rel="stylesheet" crossorigin href="/aviro/assets/index-NdY_UXuU.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="root"></div>
+  <noscript><p style="padding:24px">Aviro needs JavaScript to run.</p></noscript>
+</body>
+</html>
